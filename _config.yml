@@ -3,17 +3,17 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
-subtitle: ''
-description: ''
-keywords:
-author: John Doe
-language: en
-timezone: ''
+title: Forest Blogs
+subtitle: '探索技术的森林'
+description: '记录技术成长的点点滴滴'
+keywords: 技术博客,编程,开发
+author: iHamburg
+language: zh-CN
+timezone: 'Asia/Shanghai'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://forestblogs.pages.dev
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
