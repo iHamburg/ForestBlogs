@@ -1,4 +1,4 @@
-# My Hexo Blog
+# Forest Blogs
 
 这是一个使用Hexo构建的博客，通过GitHub自动部署到Cloudflare Pages。
 
@@ -20,40 +20,37 @@ pnpm run build
 
 ## 部署到Cloudflare Pages
 
-### 方法一：直接连接GitHub（推荐）
+### 推送代码到GitHub
 
-1. **推送代码到GitHub**
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
+```bash
+git add .
+git commit -m "Update blog content"
+git push origin main
+```
 
-2. **在Cloudflare中创建Pages项目**
-   - 登录到[Cloudflare Dashboard](https://dash.cloudflare.com/)
-   - 进入"Pages"部分
-   - 点击"Create a project"
-   - 选择"Connect to Git"
-   - 选择你的GitHub仓库
-   - 配置构建设置：
-     - **Framework preset**: Static site
-     - **Build command**: `pnpm install && pnpm run build`
-     - **Build output directory**: `public`
-     - **Root directory**: `/`
-     - **Node.js version**: `18`
+### 在Cloudflare中创建Pages项目
 
-3. **完成！** Cloudflare Pages会自动检测到推送并开始构建部署
+1. 登录到[Cloudflare Dashboard](https://dash.cloudflare.com/)
+2. 进入"Pages"部分
+3. 点击"Create a project"
+4. 选择"Connect to Git"
+5. 选择`iHamburg/ForestBlogs`仓库
+6. 配置构建设置：
+   - **Project name**: `forestblogs`
+   - **Production branch**: `main`
+   - **Framework preset**: Static site
+   - **Build command**: `pnpm install && pnpm run build`
+   - **Build output directory**: `public`
+   - **Root directory**: `/`
+   - **Environment variables**: 
+     - `NODE_VERSION`: `18`
 
-### 方法二：使用GitHub Actions + API
+### 完成部署
 
-如果你需要更多控制，可以使用GitHub Actions：
-
-1. 在GitHub仓库的Settings > Secrets and variables > Actions中添加：
-   - `CLOUDFLARE_API_TOKEN`: Cloudflare API Token
-   - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare Account ID  
-   - `CLOUDFLARE_PROJECT_NAME`: Pages项目名称
-
-2. 推送代码，GitHub Actions会自动构建和部署
+设置完成后，Cloudflare Pages会：
+- 自动开始第一次构建
+- 为你分配一个 `.pages.dev` 域名
+- 每次推送到main分支时自动重新部署
 
 ## 自定义域名
 
@@ -85,4 +82,9 @@ hexo server
 
 1. **构建失败**：检查Node.js版本是否为18
 2. **样式丢失**：确保`_config.yml`中的`url`配置正确
-3. **图片不显示**：将图片放在`source/images/`目录下 
+3. **图片不显示**：将图片放在`source/images/`目录下
+
+## 项目信息
+
+- **GitHub仓库**: https://github.com/iHamburg/ForestBlogs
+- **预期域名**: https://forestblogs.pages.dev 
